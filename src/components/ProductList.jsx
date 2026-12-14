@@ -1,8 +1,9 @@
 import ProductCard from "./ProductCard";
+import "../App.css";
 
 function ProductList(props) {
   return (
-    <>
+    <div className="productList">
       {props.products.map((product) => (
         <ProductCard
           key={product.id}
@@ -10,7 +11,7 @@ function ProductList(props) {
           price={product.price}
         />
       ))}
-    </>
+    </div>
   );
 }
 
