@@ -9,6 +9,7 @@ function ProductList(props) {
           key={product.id}
           title={product.title}
           price={product.price}
+          image={product.thumbnail}
         />
       ))}
     </div>
