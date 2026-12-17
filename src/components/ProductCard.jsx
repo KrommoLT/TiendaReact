@@ -3,7 +3,7 @@ function ProductCard(props) {
     <div className="productCard">
       <img src={props.image} alt={props.title} />
       <h2>{props.title}</h2>
-      <p>{props.price}</p>
+      <p>${props.price.toFixed(2)}</p>
     </div>
   );
 }
