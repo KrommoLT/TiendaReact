@@ -1,6 +1,7 @@
 import "./App.css";
 import { useState, useEffect } from "react";
 import ProductList from "./components/ProductList";
+import Cart from "./components/Cart";
 
 function App() {
   const [products, setProducts] = useState([]);
@@ -8,6 +9,13 @@ function App() {
   const [error, setError] = useState(null);
   const [text, setText] = useState("");
   const [category, setCategory] = useState("all");
+  const [cart, setCart] = useState([]);
+
+  const initialValue = 0;
+  const counter = cart.reduce(
+    (accumulator, item) => accumulator + item.quantity,
+    initialValue,
+  );
 
   useEffect(() => {
     async function fetchData() {
@@ -29,7 +37,7 @@ function App() {
     fetchData();
   }, []);
   if (loading) {
-    return <p>Charging...</p>;
+    return <p>Loading...</p>;
   }
   if (error) {
     return <p>Error loading products</p>;
@@ -50,9 +58,27 @@ function App() {
     ),
   ];
 
+  function addToCart(product) {
+    if (cart.some((item) => product.id === item.id)) {
+      setCart(
+        cart.map((item) =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item,
+        ),
+      );
+      return;
+    } else {
+      setCart([...cart, { ...product, quantity: 1 }]);
+    }
+  }
+  console.log(cart, setCart);
+
   return (
     <>
       <h1>Tienda React</h1>
+      <h2> Cart {counter}</h2>
+      <Cart cart={cart} />
       <input
         type="search"
         aria-label="Search product"
@@ -77,9 +103,9 @@ function App() {
         })}
       </select>
       {filteredProducts.length === 0 ? (
-        <p>No products founds</p>
+        <p>No products found</p>
       ) : (
-        <ProductList products={filteredProducts} />
+        <ProductList products={filteredProducts} onAddToCart={addToCart} />
       )}
     </>
   );

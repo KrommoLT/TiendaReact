@@ -1,5 +1,4 @@
 import ProductCard from "./ProductCard";
-import "../App.css";
 
 function ProductList(props) {
   return (
@@ -10,6 +9,8 @@ function ProductList(props) {
           title={product.title}
           price={product.price}
           image={product.thumbnail}
+          onAddToCart={props.onAddToCart}
+          product={product}
         />
       ))}
     </div>
