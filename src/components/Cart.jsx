@@ -8,6 +8,7 @@ function Cart(props) {
         <p>{item.quantity}</p>
         <p>${item.price.toFixed(2)}</p>
         <button onClick={() => props.onRemove(item.id)}>remove</button>
+        <button onClick={() => props.onRest(item)}>-</button>
         <p className="total-carrito">
           total $
           {props.cart
