@@ -7,7 +7,7 @@ function Cart(props) {
         <h2>{item.title}</h2>
         <p>{item.quantity}</p>
         <p>{item.price.toFixed(2)}</p>
-        <button>remove</button>
+        <button onClick={() => props.onRemove(item.id)}>remove</button>
       </div>
     ))
   );

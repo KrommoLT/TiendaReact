@@ -72,13 +72,20 @@ function App() {
       setCart([...cart, { ...product, quantity: 1 }]);
     }
   }
-  console.log(cart, setCart);
+
+  function removeFromCart(id) {
+    setCart(
+      cart.filter((item) => {
+        return item.id !== id;
+      }),
+    );
+  }
 
   return (
     <>
       <h1>Tienda React</h1>
       <h2> Cart {counter}</h2>
-      <Cart cart={cart} />
+      <Cart cart={cart} onRemove={removeFromCart} />
       <input
         type="search"
         aria-label="Search product"
